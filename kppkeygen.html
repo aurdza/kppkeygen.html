@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kasir Pintar Pro — Manajemen Lisensi 1 Perangkat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#059669;
+  --primary-dark:#047857;
+  --primary-deeper:#064E3B;
+  --primary-light:#ECFDF5;
+  --primary-glow:rgba(5,150,105,.18);
+  --slate-900:#0F172A;
+  --slate-800:#1E293B;
+  --slate-700:#334155;
+  --slate-600:#475569;
+  --slate-500:#64748B;
+  --slate-400:#94A3B8;
+  --slate-200:#E2E8F0;
+  --slate-100:#F1F5F9;
+  --slate-50:#F8FAFC;
+  --danger:#E11D48;
+  --danger-light:#FFF1F2;
+  --warn:#D97706;
+  --warn-light:#FFFBEB;
+  --blue:#2563EB;
+  --blue-light:#EFF6FF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:radial-gradient(circle at 12% 10%, #064E3B 0%, #0F172A 55%, #020617 100%);
+  color:var(--slate-900);
+  min-height:100vh;
+  padding:24px 16px 48px;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:960px;margin:0 auto}
+.header{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  color:#fff;margin-bottom:24px;padding:18px 22px;border-radius:20px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-ico{
+  width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(135deg,#10B981,#047857);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  box-shadow:0 8px 20px rgba(16,185,129,.35);flex-shrink:0;
+}
+.brand-ico svg{width:24px;height:24px}
+.brand h1{font-size:19px;font-weight:800;letter-spacing:-.3px}
+.brand p{font-size:12.5px;color:#CBD5E1;margin-top:2px}
+.device-pill{
+  background:rgba(15,23,42,.65);border:1px solid rgba(52,211,153,.35);
+  padding:9px 14px;border-radius:12px;font-size:12px;color:#E2E8F0;
+}
+.device-pill b{color:#34D399;font-family:monospace;font-size:13px;letter-spacing:.5px}
+
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-bottom:20px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+
+.card{
+  background:#fff;border-radius:20px;padding:22px;
+  box-shadow:0 20px 50px -12px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.2);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.card-head h2{font-size:16px;font-weight:800;color:var(--slate-900)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800}
+.badge.green{background:var(--primary-light);color:var(--primary-dark)}
+.badge.red{background:var(--danger-light);color:var(--danger)}
+.badge.blue{background:var(--blue-light);color:var(--blue)}
+.badge.warn{background:var(--warn-light);color:#B45309}
+
+label.fld{display:block;margin-bottom:14px}
+label.fld>span{display:block;font-size:12px;font-weight:700;color:var(--slate-700);margin-bottom:6px}
+.input{
+  width:100%;padding:10.5px 13px;border:1.5px solid var(--slate-200);border-radius:11px;
+  font-family:inherit;font-size:13.5px;outline:none;transition:.15s;background:#fff;
+}
+.input:focus{border-color:var(--primary);box-shadow:0 0 0 3.5px var(--primary-glow)}
+.input.mono{font-family:monospace;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10.5px 16px;border-radius:11px;font-weight:700;font-size:13px;
+  cursor:pointer;border:1px solid transparent;transition:.16s;font-family:inherit;
+}
+.btn svg{width:16px;height:16px}
+.btn.primary{background:var(--primary);color:#fff;box-shadow:0 4px 12px var(--primary-glow)}
+.btn.primary:hover{background:var(--primary-dark);transform:translateY(-1px)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.blue:hover{background:#1D4ED8}
+.btn.ghost{background:#fff;border-color:var(--slate-200);color:var(--slate-700)}
+.btn.ghost:hover{background:var(--slate-50)}
+.btn.danger-soft{background:var(--danger-light);color:var(--danger)}
+.btn.danger-soft:hover{background:#FFE4E6}
+.btn.sm{padding:6.5px 11px;font-size:12px;border-radius:9px}
+
+.result-box{
+  margin-top:16px;padding:16px;border-radius:14px;
+  background:linear-gradient(145deg,#ECFDF5,#F8FAFC);
+  border:1.5px dashed #34D399;
+}
+.serial-display{
+  font-family:monospace;font-size:18px;font-weight:800;
+  color:var(--primary-deeper);letter-spacing:1.4px;
+  background:#fff;padding:12px 14px;border-radius:10px;
+  border:1px solid #A7F3D0;text-align:center;margin:8px 0 12px;
+  word-break:break-all;
+}
+.verify-status{
+  margin-top:14px;padding:14px;border-radius:12px;font-size:13px;line-height:1.5;
+  display:none;
+}
+.verify-status.ok{display:block;background:var(--primary-light);border:1px solid #6EE7B7;color:var(--primary-deeper)}
+.verify-status.fail{display:block;background:var(--danger-light);border:1px solid #FDA4AF;color:#9F1239}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--slate-200);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th{
+  background:var(--slate-50);text-align:left;padding:11px 13px;font-size:11px;
+  text-transform:uppercase;letter-spacing:.6px;color:var(--slate-500);font-weight:800;
+  border-bottom:1px solid var(--slate-200);
+}
+td{padding:11px 13px;border-bottom:1px solid var(--slate-100);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.t-center{text-align:center}
+.empty{text-align:center;padding:28px;color:var(--slate-400);font-size:13px}
+
+.toast-wrap{position:fixed;top:18px;right:18px;z-index:999;display:flex;flex-direction:column;gap:8px}
+.toast{
+  background:#fff;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);border-left:4px solid var(--primary);
+  animation:slideIn .2s;
+}
+.toast.error{border-left-color:var(--danger)}
+.toast.warn{border-left-color:var(--warn)}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Sistem Lisensi 1 Perangkat — Kasir Pintar Pro</h1>
+        <p>Generator &amp; Validasi Serial Key Terkunci Per Perangkat (1 Device = 1 Lisensi)</p>
+      </div>
+    </div>
+    <div class="device-pill">
+      ID Perangkat Ini: <b id="localDeviceFingerprint">Mendeteksi...</b>
+      <button type="button" class="btn sm ghost" style="margin-left:8px;padding:3px 8px;font-size:11px" onclick="copyText($('#localDeviceFingerprint').textContent)">Salin ID</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- GENERATOR LISENSI 1 PERANGKAT -->
+    <div class="card">
+      <div class="card-head">
+        <h2>1. Buat Kode Serial Lisensi (1 Perangkat)</h2>
+        <span class="badge green">Hardware-Locked</span>
+      </div>
+      <label class="fld">
+        <span>ID Perangkat Target (Device ID Client)</span>
+        <div style="display:flex;gap:8px">
+          <input type="text" class="input mono" id="genDeviceId" placeholder="Contoh: DEV-8A4F-92C1">
+          <button type="button" class="btn ghost sm" onclick="fillMyDeviceId()" title="Gunakan ID perangkat ini">Perangkat Ini</button>
+        </div>
+      </label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <label class="fld">
+          <span>Nama Toko / Pemilik</span>
+          <input type="text" class="input" id="genStoreName" placeholder="Contoh: Toko Berkah Jaya">
+        </label>
+        <label class="fld">
+          <span>No. WhatsApp Klien</span>
+          <input type="text" class="input" id="genPhone" placeholder="62812xxxxxxx">
+        </label>
+      </div>
+      <button type="button" class="btn primary" style="width:100%" onclick="generateDeviceLicense()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        Generate Serial Lisensi Terkunci Perangkat
+      </button>
+
+      <div class="result-box hidden" id="genResultBox">
+        <div style="font-size:11.5px;font-weight:700;color:var(--primary-dark)">KODE SERIAL LISENSI UNIK (HANYA BERLAKU UNTUK 1 PERANGKAT INI):</div>
+        <div class="serial-display" id="generatedSerialText">—</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn primary sm" style="flex:1" onclick="copyText($('#generatedSerialText').textContent)">Salin Serial Key</button>
+          <button type="button" class="btn blue sm" style="flex:1" onclick="sendLicenseViaWA()">Kirim ke WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERIFIKASI & AKTIVASI PERANGKAT LOKAL -->
+    <div class="card">
+      <div class="card-head">
+        <h2>2. Verifikasi &amp; Kunci Lisensi Perangkat</h2>
+        <span class="badge blue" id="localActivationBadge">Belum Terkunci</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--slate-600);line-height:1.55;margin-bottom:14px">
+        Setiap kode serial dihitung secara kriptografis dari <b>ID Perangkat</b>. Kode tidak dapat dipakai ulang pada HP/Laptop lain.
+      </p>
+      <label class="fld">
+        <span>ID Perangkat yang Diverifikasi</span>
+        <input type="text" class="input mono" id="verDeviceId">
+      </label>
+      <label class="fld">
+        <span>Kode Serial Lisensi</span>
+        <input type="text" class="input mono" id="verSerialInput" placeholder="KPP1-XXXX-XXXX-XXXX">
+      </label>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn primary" style="flex:1" onclick="verifyAndBindDevice()">Validasi &amp; Kunci Perangkat</button>
+        <button type="button" class="btn danger-soft" id="btnResetBinding" style="display:none" onclick="unbindLocalDevice()">Lepas Kunci</button>
+      </div>
+      <div class="verify-status" id="verifyStatusBox"></div>
+    </div>
+  </div>
+
+  <!-- DAFTAR LISENSI PERANGKAT YANG DITERBITKAN -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Daftar Lisensi Perangkat Terdaftar (1 Perangkat = 1 Lisensi)</h2>
+        <span style="font-size:12px;color:var(--slate-500)" id="issuedCount">0 perangkat terdaftar</span>
+      </div>
+      <button type="button" class="btn ghost sm" onclick="exportLicensesJSON()">Ekspor Data Lisensi (.JSON)</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID Perangkat</th>
+            <th>Nama Toko</th>
+            <th>Kode Serial Lisensi</th>
+            <th>Tanggal Terbit</th>
+            <th class="t-center">Status</th>
+            <th class="t-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="issuedTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const LIC_STORE_KEY = 'kpp_single_device_licenses_v1';
+const LOCAL_BIND_KEY = 'kpp_bound_device_license_v1';
+const SECRET_SALT = 'KASIR-SINGLE-DEVICE-SECURE';
+
+function toast(msg, type = 'success') {
+  const wrap = $('#toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = '.25s'; setTimeout(() => el.remove(), 260); }, 2500);
+}
+
+function copyText(txt) {
+  if (!txt || txt === '—') return;
+  navigator.clipboard.writeText(txt).then(() => toast('Disalin ke clipboard: ' + txt)).catch(() => toast('Gagal menyalin', 'warn'));
+}
+
+/* ============================================================
+   FINGERPRINT PERANGKAT UNIK (1 PERANGKAT = 1 ID)
+   ============================================================ */
+function computeHashHex(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  const combined = (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).toUpperCase().padStart(12, '0');
+  return combined;
+}
+
+function getHardwareDeviceId() {
+  const savedHw = localStorage.getItem('kpp_hw_fingerprint_id');
+  if (savedHw) return savedHw;
+
+  const rawSignals = [
+    navigator.userAgent || '',
+    navigator.language || '',
+    navigator.platform || '',
+    screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
+    new Date().getTimezoneOffset(),
+    navigator.hardwareConcurrency || 4,
+    navigator.deviceMemory || 4
+  ].join('|');
+
+  const hex = computeHashHex(rawSignals);
+  const devId = 'DEV-' + hex.slice(0, 4) + '-' + hex.slice(4, 8);
+  localStorage.setItem('kpp_hw_fingerprint_id', devId);
+  return devId;
+}
+
+/* ============================================================
+   ALGORITMA SERIAL KEY TERIKAT 1 PERANGKAT
+   ============================================================ */
+function createSerialForDevice(deviceId) {
+  const cleanId = String(deviceId || '').trim().toUpperCase();
+  if (!cleanId) return '';
+  const sig1 = computeHashHex(SECRET_SALT + '::' + cleanId + '::PART1');
+  const sig2 = computeHashHex(cleanId + '::' + SECRET_SALT + '::PART2');
+  return `KPP1-${sig1.slice(0, 4)}-${sig1.slice(4, 8)}-${sig2.slice(0, 4)}`;
+}
+
+function validateSerialForDevice(deviceId, serialKey) {
+  const expected = createSerialForDevice(deviceId);
+  return expected !== '' && expected === String(serialKey || '').trim().toUpperCase();
+}
+
+/* ============================================================
+   STATE & RENDER
+   ============================================================ */
+let issuedList = [];
+let lastGenerated = null;
+
+function loadIssuedList() {
+  try {
+    issuedList = JSON.parse(localStorage.getItem(LIC_STORE_KEY) || '[]');
+    if (!Array.isArray(issuedList)) issuedList = [];
+  } catch (e) { issuedList = []; }
+}
+
+function saveIssuedList() {
+  localStorage.setItem(LIC_STORE_KEY, JSON.stringify(issuedList));
+}
+
+function fillMyDeviceId() {
+  $('#genDeviceId').value = getHardwareDeviceId();
+}
+
+function generateDeviceLicense() {
+  const devId = ($('#genDeviceId').value || '').trim().toUpperCase();
+  const storeName = ($('#genStoreName').value || '').trim() || 'Toko Klien';
+  const phone = ($('#genPhone').value || '').trim();
+
+  if (!devId || devId.length < 5) {
+    toast('Masukkan ID Perangkat target yang valid!', 'error');
+    return;
+  }
+
+  // Pastikan 1 perangkat hanya punya 1 lisensi aktif (update jika sudah pernah dibuat)
+  const serial = createSerialForDevice(devId);
+  const existingIdx = issuedList.findIndex(item => item.deviceId === devId);
+  const record = {
+    deviceId: devId,
+    storeName,
+    phone,
+    serial,
+    createdAt: Date.now(),
+    revoked: false
+  };
+
+  if (existingIdx >= 0) {
+    issuedList[existingIdx] = record;
+    toast('Perangkat ini sudah terdaftar. Serial lisensi unik perangkat ditampilkan kembali.');
+  } else {
+    issuedList.unshift(record);
+    toast('Kode Serial Lisensi untuk 1 perangkat berhasil dibuat!');
+  }
+
+  saveIssuedList();
+  lastGenerated = record;
+  $('#generatedSerialText').textContent = serial;
+  $('#genResultBox').classList.remove('hidden');
+  renderIssuedTable();
+}
+
+function sendLicenseViaWA() {
+  if (!lastGenerated) return;
+  let phone = (lastGenerated.phone || '').replace(/[^0-9]/g, '');
+  if (phone.startsWith('0')) phone = '62' + phone.slice(1);
+  const msg = [
+    `*LISENSI KASIR PINTAR PRO (1 PERANGKAT)*`,
+    `Nama Toko: ${lastGenerated.storeName}`,
+    `ID Perangkat: *${lastGenerated.deviceId}*`,
+    `Kode Serial Lisensi: *${lastGenerated.serial}*`,
+    ``,
+    `_Catatan: Kode lisensi ini terkunci khusus untuk 1 perangkat di atas._`
+  ].join('\n');
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function verifyAndBindDevice() {
+  const devId = ($('#verDeviceId').value || '').trim().toUpperCase();
+  const serial = ($('#verSerialInput').value || '').trim().toUpperCase();
+  const statusBox = $('#verifyStatusBox');
+
+  if (!devId || !serial) {
+    toast('Isi ID Perangkat dan Kode Serial Lisensi', 'warn');
+    return;
+  }
+
+  const recordInDb = issuedList.find(x => x.deviceId === devId);
+  if (recordInDb && recordInDb.revoked) {
+    statusBox.className = 'verify-status fail';
+    statusBox.innerHTML = `<b>Lisensi Dicabut (Revoked)!</b><br>Lisensi untuk perangkat <code>${esc(devId)}</code> telah dinonaktifkan oleh administrator.`;
+    toast('Lisensi perangkat ini telah dicabut', 'error');
+    return;
+  }
+
+  if (!validateSerialForDevice(devId, serial)) {
+    statusBox.className = 'verify-status fail';
+    statusBox.innerHTML = `<b>Validasi Gagal!</b><br>Kode Serial <code>${esc(serial)}</code> tidak cocok dengan ID Perangkat <code>${esc(devId)}</code>. Satu kode hanya berlaku untuk 1 perangkat spesifik.`;
+    toast('Kode lisensi tidak valid untuk perangkat ini', 'error');
+    return;
+  }
+
+  // Simpan pengikatan perangkat lokal
+  if (devId === getHardwareDeviceId()) {
+    localStorage.setItem(LOCAL_BIND_KEY, JSON.stringify({ deviceId: devId, serial, boundAt: Date.now() }));
+    updateLocalBindUI();
+  }
+
+  statusBox.className = 'verify-status ok';
+  statusBox.innerHTML = `<b>Lisensi Valid &amp; Terkunci untuk 1 Perangkat!</b><br>ID Perangkat: <code>${esc(devId)}</code><br>Serial Aktif: <code>${esc(serial)}</code>`;
+  toast('Lisensi berhasil diverifikasi dan dikunci pada perangkat ini!');
+}
+
+function unbindLocalDevice() {
+  localStorage.removeItem(LOCAL_BIND_KEY);
+  $('#verSerialInput').value = '';
+  $('#verifyStatusBox').className = 'verify-status';
+  updateLocalBindUI();
+  toast('Kunci lisensi perangkat lokal dilepas', 'warn');
+}
+
+function updateLocalBindUI() {
+  const badge = $('#localActivationBadge');
+  const btnReset = $('#btnResetBinding');
+  try {
+    const bound = JSON.parse(localStorage.getItem(LOCAL_BIND_KEY) || 'null');
+    if (bound && validateSerialForDevice(getHardwareDeviceId(), bound.serial)) {
+      badge.className = 'badge green';
+      badge.textContent = 'Terkunci & Aktif';
+      btnReset.style.display = 'inline-flex';
+      $('#verSerialInput').value = bound.serial;
+      return;
+    }
+  } catch (e) {}
+  badge.className = 'badge warn';
+  badge.textContent = 'Belum Terkunci';
+  btnReset.style.display = 'none';
+}
+
+function toggleRevokeLicense(devId) {
+  const item = issuedList.find(x => x.deviceId === devId);
+  if (!item) return;
+  item.revoked = !item.revoked;
+  saveIssuedList();
+  renderIssuedTable();
+  toast(item.revoked ? 'Lisensi perangkat dicabut' : 'Lisensi perangkat diaktifkan kembali', item.revoked ? 'warn' : 'success');
+}
+
+function deleteIssuedLicense(devId) {
+  issuedList = issuedList.filter(x => x.deviceId !== devId);
+  saveIssuedList();
+  renderIssuedTable();
+  toast('Data lisensi dihapus', 'warn');
+}
+
+function renderIssuedTable() {
+  const body = $('#issuedTableBody');
+  $('#issuedCount').textContent = `${issuedList.length} perangkat terdaftar (1 perangkat = 1 lisensi)`;
+  if (!issuedList.length) {
+    body.innerHTML = '<tr><td colspan="6" class="empty">Belum ada lisensi perangkat yang diterbitkan</td></tr>';
+    return;
+  }
+  body.innerHTML = issuedList.map(item => {
+    const dt = new Date(item.createdAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    return `
+      <tr>
+        <td><code style="font-weight:800;color:var(--slate-800)">${esc(item.deviceId)}</code></td>
+        <td><b>${esc(item.storeName)}</b>${item.phone ? `<div style="font-size:11px;color:var(--slate-500)">${esc(item.phone)}</div>` : ''}</td>
+        <td><code style="font-weight:800;color:var(--primary-dark)">${esc(item.serial)}</code></td>
+        <td>${dt}</td>
+        <td class="t-center">${item.revoked ? '<span class="badge red">Dicabut</span>' : '<span class="badge green">Aktif (1 Device)</span>'}</td>
+        <td class="t-center">
+          <button type="button" class="btn sm ghost" onclick="copyText('${esc(item.serial)}')">Salin</button>
+          <button type="button" class="btn sm ghost" onclick="toggleRevokeLicense('${esc(item.deviceId)}')">${item.revoked ? 'Aktifkan' : 'Cabut'}</button>
+          <button type="button" class="btn sm danger-soft" onclick="deleteIssuedLicense('${esc(item.deviceId)}')">Hapus</button>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+function exportLicensesJSON() {
+  const blob = new Blob([JSON.stringify(issuedList, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'daftar-lisensi-1-perangkat.json';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 200);
+  toast('Data lisensi berhasil diekspor');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const myId = getHardwareDeviceId();
+  $('#localDeviceFingerprint').textContent = myId;
+  $('#verDeviceId').value = myId;
+  loadIssuedList();
+  renderIssuedTable();
+  updateLocalBindUI();
+});
+</script>
+</body>
+</html>
